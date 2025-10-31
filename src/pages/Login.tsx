@@ -1,0 +1,84 @@
+import Button from "@components/Button";
+import CommonInput from "@components/CommonInput";
+import { validateLogin } from "@utils/validateLogin";
+import React, { useState } from "react";
+import { LoginFormData } from "types/LoginFormData";
+
+const Login = () => {
+  const [users, setUsers] = useState<LoginFormData>({
+    email: "",
+    userName: "",
+    password: "",
+  });
+
+  const [errors, setErrors] = useState<Partial<LoginFormData>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setUsers((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+    e.preventDefault();
+    const validationErrors = validateLogin(users);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length === 0) {
+      alert(`Form is submitted sucessfully ${users.userName}`);
+    }
+  };
+
+  const inputFields = [
+    {
+      label: "Username",
+      name: "userName",
+      type: "text",
+      placeholder: "Enter username",
+      value: users.userName,
+      error: errors.userName,
+    },
+    {
+      label: "Email",
+      name: "email",
+      type: "email",
+      placeholder: "Enter email",
+      value: users.email,
+      error: errors.email,
+    },
+    {
+      label: "Password",
+      name: "password",
+      type: "password",
+      placeholder: "Enter password",
+      value: users.password,
+      error: errors.password,
+    },
+  ];
+  return (
+    <form onSubmit={handleSubmit}>
+      {inputFields.map((field) => (
+        <CommonInput
+          key={field.name}
+          label={field.label}
+          name={field.name}
+          type={field.type}
+          placeholder={field.placeholder}
+          value={field.value}
+          error={field.error}
+          onChange={handleChange}
+        />
+      ))}
+
+      <Button type="submit" label="Login" />
+    </form>
+  );
+};
+
+export default Login;
