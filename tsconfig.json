@@ -11,7 +11,7 @@
       "@utils/*": ["utils/*"],
       "@pages/*":["pages/*"],
       "@types/*":["types/*"],
-      "@services":["services/*"]
+      "@services/*": ["services/*"]
     },
     "strict": true,
     "esModuleInterop": true,
