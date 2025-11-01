@@ -1,7 +1,8 @@
 import Button from "@components/Button";
 import CommonInput from "@components/CommonInput";
 import { validateLogin } from "@utils/validateLogin";
-import React, { useState } from "react";
+import { AuthContext } from "../contexts/AuthContext";
+import React, { useContext, useState } from "react";
 import { LoginFormData } from "types/LoginFormData";
 
 const Login = () => {
@@ -10,6 +11,8 @@ const Login = () => {
     userName: "",
     password: "",
   });
+
+  const { login, user } = useContext(AuthContext);
 
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
 
@@ -25,13 +28,18 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validateLogin(users);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      alert(`Form is submitted sucessfully ${users.userName}`);
+      try {
+        await login(users.email, users.password);
+        alert(`Login successful ${user?.email}`);
+      } catch (err: any) {
+        alert(err.message || "Login failed");
+      }
     }
   };
 

@@ -11,3 +11,14 @@ export const fetchProducts = async (): Promise<Product[]> => {
     throw err;
   }
 };
+
+export const fetchProductById = async (id: number): Promise<Product> => {
+  try {
+    const response = await axios.get<Product>(`https://fakestoreapi.com/products/${id}`);
+    return response.data;
+  } catch (err:any) {
+    console.error("Failed to fetch product by ID",err.message);
+    throw err;
+  }
+}
+
