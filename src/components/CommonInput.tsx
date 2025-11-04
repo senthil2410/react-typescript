@@ -3,7 +3,7 @@ import React from "react";
 interface InputProps {
   label?: string;
   name: string;
-  type: string;
+  type?: string;
   value: string;
   placeholder?: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;

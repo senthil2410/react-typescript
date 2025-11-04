@@ -1,11 +1,14 @@
 import { useState, useEffect, useCallback } from "react";
-import axios, { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
+import axiosInstance from "@utils/axiosInstance";
 
 interface UseAxiosReturn {
   data: any;
   loading: boolean;
   error: string | null;
-  refetch: () => Promise<void>;
+  refetch: (
+    overrideConfig?: AxiosRequestConfig
+  ) => Promise<AxiosResponse<any> | void>;
 }
 
 export function useAxios(
@@ -23,8 +26,9 @@ export function useAxios(
     setError(null);
 
     try {
-      const response = await axios(url, config);
+      const response = await axiosInstance(url, config);
       setData(response.data);
+      return response;
     } catch (err: any) {
       setError(err.message || "Request failed");
     } finally {
@@ -33,8 +37,10 @@ export function useAxios(
   }, [url, config]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    if (!config?.method || config.method.toLowerCase() === "get") {
+      fetchData();
+    }
+  }, [fetchData, config]);
 
   return { data, loading, error, refetch: fetchData };
 }
