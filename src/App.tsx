@@ -5,6 +5,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "@components/ErrorBoundary";
+import Cart from "@pages/Cart";
+import BankAccounts from "@pages/BankAccount";
 
 const App = () => {
   return (
@@ -15,6 +17,8 @@ const App = () => {
             <Route path="/login" element={<Login />} />
             <Route path="/products" element={<ProductList />} />
             <Route path="/products/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/bankaccount" element={<BankAccounts/>}/>
           </Routes>
         </AuthProvider>
       </Router>

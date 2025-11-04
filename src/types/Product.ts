@@ -6,3 +6,12 @@ export interface Product {
   category: string;
   image: string;
 }
+
+export type ProductFilters = {
+  search: string;
+  category: string;
+  minPrice: string;
+  maxPrice: string;
+};
+
+export type FilterParams = Partial<ProductFilters>;
