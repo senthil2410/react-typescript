@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const loginUser = async (email: string, password: string) => {
   try {
-    const response = await axios.post("http://localhost:800/puser/login", {
+    const response = await axios.post("http://localhost:8000/puser/login", {
       email,
       password,
     });

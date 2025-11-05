@@ -6,6 +6,8 @@ import { fetchProductById } from "@services/fetchProducts";
 import { Product } from "../types/Product";
 import Button from "@components/Button";
 import { AuthContext } from "../contexts/AuthContext";
+import { useSelector } from "react-redux";
+import { RootState } from "store";
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -13,8 +15,8 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { isAuthenticated } = useSelector((state: RootState) => state.auth);
 
-  const { isAuthenticated } = useContext(AuthContext);
 
   useEffect(() => {
     if (!id) return;

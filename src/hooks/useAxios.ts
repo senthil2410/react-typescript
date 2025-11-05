@@ -20,13 +20,14 @@ export function useAxios(
 
   const [error, setError] = useState<string | null>(null);
 
-  const fetchData = useCallback(async () => {
+  const fetchData = useCallback(async (overrideConfig?: AxiosRequestConfig) => {
     setLoading(true);
 
     setError(null);
 
     try {
-      const response = await axiosInstance(url, config);
+      const finalConfig = { ...config, ...overrideConfig };
+      const response = await axiosInstance(url, finalConfig);
       setData(response.data);
       return response;
     } catch (err: any) {

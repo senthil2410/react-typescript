@@ -10,7 +10,6 @@
       "@components/*": ["components/*"],
       "@utils/*": ["utils/*"],
       "@pages/*":["pages/*"],
-      "@types/*":["types/*"],
       "@services/*": ["services/*"]
     },
     "strict": true,
