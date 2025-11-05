@@ -1,9 +1,12 @@
 import Button from "@components/Button";
 import CommonInput from "@components/CommonInput";
 import { validateLogin } from "@utils/validateLogin";
-import { AuthContext } from "../contexts/AuthContext";
 import React, { useContext, useState } from "react";
 import { LoginFormData } from "types/LoginFormData";
+import { useDispatch } from "react-redux";
+import { AppDispatch, RootState } from "../store";
+import { loginUser } from "../slice/authSlice";
+import { useSelector } from "react-redux";
 
 const Login = () => {
   const [users, setUsers] = useState<LoginFormData>({
@@ -12,7 +15,9 @@ const Login = () => {
     password: "",
   });
 
-  const { login, user } = useContext(AuthContext);
+  //const { login, user } = useContext(AuthContext);
+  const dispatch = useDispatch<AppDispatch>();
+  const { email } = useSelector((state: RootState) => state.auth);
 
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
 
@@ -35,8 +40,9 @@ const Login = () => {
 
     if (Object.keys(validationErrors).length === 0) {
       try {
-        await login(users.email, users.password);
-        alert(`Login successful ${user?.email}`);
+        //await login(users.email, users.password);
+        dispatch(loginUser({ email: users.email, password: users.password }));
+        alert(`Login successful ${email}`);
       } catch (err: any) {
         alert(err.message || "Login failed");
       }
@@ -49,7 +55,7 @@ const Login = () => {
       name: "userName",
       type: "text",
       placeholder: "Enter username",
-      value: users.userName,
+      value: users.userName || "",
       error: errors.userName,
     },
     {

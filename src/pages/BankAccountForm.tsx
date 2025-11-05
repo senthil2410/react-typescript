@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BankAccount } from "types/BankAccount";
+import {  BankAccount } from "types/BankAccount";
 import CommonInput from "@components/CommonInput";
 import Button from "@components/Button";
 
@@ -11,7 +11,9 @@ const BankAccountForm: React.FC<BankAccountFormProps> = ({ onCreate }) => {
   const [form, setForm] = useState<Omit<BankAccount, "_id">>({
     accountNumber: "",
     balance: 0,
-    userId: "",
+    userId: {
+      _id:""
+    },
     accountType: "",
     bankName: "",
   });
@@ -35,7 +37,7 @@ const BankAccountForm: React.FC<BankAccountFormProps> = ({ onCreate }) => {
       name: "userId",
       label: "User ID",
       type: "text",
-      value: form.userId,
+      value: form.userId._id,
       placeholder: "Enter user ID",
     },
     {
@@ -67,7 +69,9 @@ const BankAccountForm: React.FC<BankAccountFormProps> = ({ onCreate }) => {
     setForm({
       accountNumber: "",
       balance: 0,
-      userId: "",
+      userId: {
+      _id:""
+    },
       accountType: "",
       bankName: "",
     });

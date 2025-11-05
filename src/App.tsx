@@ -12,7 +12,7 @@ const App = () => {
   return (
     <ErrorBoundary>
       <Router>
-        <AuthProvider>
+        
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/products" element={<ProductList />} />
@@ -20,7 +20,7 @@ const App = () => {
             <Route path="/cart" element={<Cart />} />
             <Route path="/bankaccount" element={<BankAccounts/>}/>
           </Routes>
-        </AuthProvider>
+      
       </Router>
     </ErrorBoundary>
   );

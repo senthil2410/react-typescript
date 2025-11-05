@@ -1,6 +1,6 @@
 export interface LoginFormData {
   email: string;
-  userName:string;
+  userName?:string;
   password: string;
 }
 
