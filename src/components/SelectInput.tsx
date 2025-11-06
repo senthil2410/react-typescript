@@ -5,9 +5,10 @@ interface SelectInputProps {
   value: string;
   options: { label: string; value: string }[];
   onChange: (value: string) => void;
+  error?:string;
 }
 
-const SelectInput = ({ label, value, options, onChange }: SelectInputProps) => {
+const SelectInput = ({ label, value, options, onChange,error }: SelectInputProps) => {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onChange(e.target.value);
   };
@@ -21,6 +22,7 @@ const SelectInput = ({ label, value, options, onChange }: SelectInputProps) => {
           </option>
         ))}
       </select>
+       {error && <div style={{color:"red"}}>{error}</div>}
     </div>
   );
 };

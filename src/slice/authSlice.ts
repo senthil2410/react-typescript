@@ -1,11 +1,23 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
-import { loginService } from "@services/loginService";
-import { AuthState, LoginResponse } from "types/AuthState";
+import { loginService, updateUserService } from "@services/loginService";
+import { getErrorMessage } from "@utils/errorHandler";
+
+import {
+  AuthState,
+  LoginResponse,
+  UpdateUserRequest,
+  UpdateUserResponse,
+} from "types/AuthState";
+
+const userData = JSON.parse(localStorage.getItem("user") || "{}");
 
 const initialState: AuthState = {
-  email: localStorage.getItem("email") || null,
-  token: localStorage.getItem("token") || null,
-  isAuthenticated: !!localStorage.getItem("token"),
+  id:userData.id||null,
+  email: userData.email || null,
+  token: userData.token || null,
+  name: userData.name || null,
+  role: userData.role || null,
+  isAuthenticated: !!userData.token,
   loading: false,
   error: null,
 };
@@ -19,11 +31,38 @@ export const loginUser = createAsyncThunk(
     try {
       const response: LoginResponse = await loginService({ email, password });
       return {
+        id:response.result.id,
         email: response.result.email,
         token: response?.result.token,
+        role: response?.result.role,
+        name: response?.result.name,
       };
-    } catch (err: any) {
-      return rejectWithValue(err.response?.data?.message || "Login failed");
+    } catch (error: unknown) {
+       const message=getErrorMessage(error);
+      console.log("Error :",message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+export const updateUser = createAsyncThunk(
+  "user/updateUser",
+  async ({ id, name, role,password }: UpdateUserRequest, { rejectWithValue }) => {
+    try {
+      const response: UpdateUserResponse = await updateUserService({
+        id,
+        name,
+        role,
+        password,
+      });
+      return{
+        name: response.user.name,
+        role: response.user.role,
+      }
+    } catch (error: unknown) {
+      const message=getErrorMessage(error);
+      console.log("Error :",message);
+      return rejectWithValue(message);
     }
   }
 );
@@ -33,11 +72,13 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     logout(state) {
+      state.id=null;
       state.email = null;
       state.token = null;
+      state.role = null;
+      state.name = null;
       state.isAuthenticated = false;
-      localStorage.removeItem("token");
-      localStorage.removeItem("email");
+      localStorage.removeItem("user");
     },
   },
   extraReducers: (builder) => {
@@ -48,20 +89,56 @@ const authSlice = createSlice({
       })
       .addCase(
         loginUser.fulfilled,
-        (state, action: PayloadAction<{ email: string; token: string }>) => {
+        (
+          state,
+          action: PayloadAction<{
+            id:string
+            email: string;
+            token: string;
+            role: string;
+            name: string;
+          }>
+        ) => {
           state.loading = false;
+          state.id=action.payload.id
           state.email = action.payload.email;
           state.token = action.payload.token;
+          state.role = action.payload.role;
+          state.name = action.payload.name;
           state.isAuthenticated = true;
 
-          localStorage.setItem("token", action.payload.token);
-          localStorage.setItem("email", action.payload.email);
+          localStorage.setItem("user", JSON.stringify(action.payload));
         }
       )
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
-      });
+      })
+      .addCase(updateUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(
+        updateUser.fulfilled,
+        (state, action: PayloadAction<{name:string,role:string}>) => {
+          state.loading = false;
+          state.name = action.payload.name;
+          state.role = action.payload.role;
+
+          const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+          const updatedUser = {
+            ...storedUser,
+            name: action.payload.name,
+            role: action.payload.role,
+          };
+          localStorage.setItem("user", JSON.stringify(updatedUser));
+        }
+      )
+       .addCase(updateUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as string;
+      })
+      
   },
 });
 

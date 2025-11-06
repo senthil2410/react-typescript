@@ -1,17 +1,30 @@
-import axios from "axios";
 import { LoginFormData } from "types/LoginFormData";
-import { LoginResponse } from "types/AuthState";
+import {
+  LoginResponse,
+  UpdateUserRequest,
+  UpdateUserResponse,
+} from "types/AuthState";
+import axiosInstance from "@utils/axiosInstance";
 
 export const loginService = async (
   credentials: LoginFormData
 ): Promise<LoginResponse> => {
-  try {
-    const response = await axios.post(
-      "http://localhost:8000/puser/login",
-      credentials
-    );
-    return response.data;
-  } catch (error: any) {
-    throw error;
-  }
+  const response = await axiosInstance.post(
+    "http://localhost:8000/puser/login",
+    credentials
+  );
+  return response.data;
+};
+
+export const updateUserService = async ({
+  id,
+  name,
+  role,
+}: UpdateUserRequest): Promise<UpdateUserResponse> => {
+  const response = await axiosInstance.put(`puser/updateUser/${id}`, {
+    name,
+    role,
+  });
+
+  return response.data;
 };

@@ -7,6 +7,9 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "@components/ErrorBoundary";
 import Cart from "@pages/Cart";
 import BankAccounts from "@pages/BankAccount";
+import Profile from "@pages/Profile";
+import AppLayout from "@layouts/AppLayout";
+
 
 const App = () => {
   return (
@@ -15,10 +18,13 @@ const App = () => {
         
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route element={<AppLayout />}>
             <Route path="/products" element={<ProductList />} />
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/bankaccount" element={<BankAccounts/>}/>
+            <Route path="/profile" element={<Profile />}/>
+            </Route>
           </Routes>
       
       </Router>
