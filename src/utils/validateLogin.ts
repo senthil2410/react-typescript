@@ -5,11 +5,11 @@ type LoginFormErrors = Partial<LoginFormData>;
 export const validateLogin = (data: LoginFormData) => {
   const errors: LoginFormErrors = {};
 
-  if (!data.userName.trim()) {
-    errors.userName = "Username is required";
-  } else if (data.userName.length < 6) {
-    errors.userName = "Username should be 6 characters";
+if (data.userName !== undefined && data.userName.trim() !== "") {
+  if (data.userName.length < 6) {
+    errors.userName = "Username should be at least 6 characters";
   }
+}
 
   const emailRegex = /^[a-zA-Z\s]+@[a-zA-Z\s]+\.[a-zA-Z]{2,}$/;
   if (!data.email.trim()) {

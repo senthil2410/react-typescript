@@ -4,14 +4,22 @@ import { BankAccount } from "../types/BankAccount";
 import CommonInput from "@components/CommonInput";
 import Button from "@components/Button";
 import axiosInstance from "@utils/axiosInstance";
+import Pagination from "@components/Pagination";
+import { useSearchParams } from "react-router-dom";
 
 const AccountDetails = () => {
   const [accounts, setAccounts] = useState<BankAccount[]>([]);
   const [withdrawAmount, setWithdrawAmount] = useState<{
     [key: string]: number;
   }>({});
+  const itemsperPage = 2;
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+   const currentPage = Number(searchParams.get("page")) || 1;
 
-  const { data, error, loading, refetch } = useAxios("/bank/allaccounts");
+  const { data, error, loading, refetch } = useAxios(
+    `/bank/allaccounts?page=${currentPage}&pageSize=${itemsperPage}`
+  );
 
   const { refetch: updateAccount } = useAxios("/bank/updatebynumber", {
     method: "PUT",
@@ -20,8 +28,14 @@ const AccountDetails = () => {
   useEffect(() => {
     if (data && Array.isArray(data.result)) {
       setAccounts(data.result);
+      setTotalPages(data.totalPages || 1);
     }
   }, [data]);
+
+    const handlePageChange = (page: number) => {
+    setSearchParams({ page: page.toString() }); 
+  };
+
 
   const handleChange = (accountNumber: string, value: string) => {
     setWithdrawAmount((prev) => ({
@@ -127,6 +141,11 @@ const AccountDetails = () => {
           ))}
         </tbody>
       </table>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };
