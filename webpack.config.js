@@ -57,7 +57,10 @@ export default {
     "@pages":path.resolve(__dirname,"src/pages"),
     "@utils":path.resolve(__dirname,"src/utils"),
     "@types":path.resolve(__dirname,"src/types"),
-    "@services": path.resolve(__dirname,"src/services")
+    "@services": path.resolve(__dirname,"src/services"),
+    "@slice":path.resolve(__dirname,"src/slice"),
+    "@hooks":path.resolve(__dirname,"src/hooks"),
+    "@layouts":path.resolve(__dirname,"src/layouts")
   },
 },
 

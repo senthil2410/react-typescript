@@ -9,24 +9,23 @@ import Cart from "@pages/Cart";
 import BankAccounts from "@pages/BankAccount";
 import Profile from "@pages/Profile";
 import AppLayout from "@layouts/AppLayout";
-
+import OrderList from "@pages/OrderList";
 
 const App = () => {
   return (
     <ErrorBoundary>
       <Router>
-        
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route element={<AppLayout />}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route element={<AppLayout />}>
             <Route path="/products" element={<ProductList />} />
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
-            <Route path="/bankaccount" element={<BankAccounts/>}/>
-            <Route path="/profile" element={<Profile />}/>
-            </Route>
-          </Routes>
-      
+            <Route path="/bankaccount" element={<BankAccounts />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/order" element={<OrderList />} />
+          </Route>
+        </Routes>
       </Router>
     </ErrorBoundary>
   );

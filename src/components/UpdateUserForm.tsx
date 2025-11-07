@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { AppDispatch, RootState } from "../store";
+import { AppDispatch, RootState } from "../store/store";
 import { updateUser } from "../slice/authSlice";
 import { validateUpdateUser } from "@utils/validateUpdateUser";
 import CommonInput from "./CommonInput";

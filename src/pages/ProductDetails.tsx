@@ -7,7 +7,7 @@ import { Product } from "../types/Product";
 import Button from "@components/Button";
 import { AuthContext } from "../contexts/AuthContext";
 import { useSelector } from "react-redux";
-import { RootState } from "store";
+import { RootState } from "store/store";
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
