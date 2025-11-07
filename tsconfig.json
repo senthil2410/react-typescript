@@ -10,7 +10,10 @@
       "@components/*": ["components/*"],
       "@utils/*": ["utils/*"],
       "@pages/*":["pages/*"],
-      "@services/*": ["services/*"]
+      "@services/*": ["services/*"],
+      "@slice/*": ["slice/*"],
+      "@hooks/*":["hooks/*"],
+      "@layouts/*":["layouts/*"],
     },
     "strict": true,
     "esModuleInterop": true,

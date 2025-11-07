@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../store";
+import { AppDispatch, RootState } from "../store/store";
 import UpdateUserForm from "@components/UpdateUserForm";
 import Modal from "@components/Modal";
 import Button from "@components/Button";

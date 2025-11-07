@@ -4,7 +4,7 @@ import { validateLogin } from "@utils/validateLogin";
 import React, { useContext, useState } from "react";
 import { LoginFormData } from "types/LoginFormData";
 import { useDispatch } from "react-redux";
-import { AppDispatch, RootState } from "../store";
+import { AppDispatch, RootState } from "../store/store";
 import { loginUser } from "../slice/authSlice";
 import { useSelector } from "react-redux";
 
@@ -14,6 +14,7 @@ const Login = () => {
     userName: "",
     password: "",
   });
+  
 
   //const { login, user } = useContext(AuthContext);
   const dispatch = useDispatch<AppDispatch>();

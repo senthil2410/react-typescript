@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState, AppDispatch } from "../store";
+import { RootState, AppDispatch } from "../store/store";
 import { logout } from "@slice/authSlice";
 import { useNavigate } from "react-router-dom";
 import Button from "./Button";
