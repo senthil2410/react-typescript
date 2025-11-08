@@ -12,12 +12,16 @@ import {
 const userData = JSON.parse(localStorage.getItem("user") || "{}");
 
 const initialState: AuthState = {
-  id:userData.id||null,
-  email: userData.email || null,
-  token: userData.token || null,
-  name: userData.name || null,
-  role: userData.role || null,
-  isAuthenticated: !!userData.token,
+  user: userData
+    ? {
+        id: userData.id,
+        email: userData.email,
+        name: userData.name,
+        role: userData.role,
+      }
+    : null,
+  token: userData?.token || null,
+  isAuthenticated: !!userData?.token,
   loading: false,
   error: null,
 };
@@ -31,15 +35,15 @@ export const loginUser = createAsyncThunk(
     try {
       const response: LoginResponse = await loginService({ email, password });
       return {
-        id:response.result.id,
+        id: response.result.id,
         email: response.result.email,
         token: response?.result.token,
         role: response?.result.role,
         name: response?.result.name,
       };
     } catch (error: unknown) {
-       const message=getErrorMessage(error);
-      console.log("Error :",message);
+      const message = getErrorMessage(error);
+      console.log("Error :", message);
       return rejectWithValue(message);
     }
   }
@@ -47,7 +51,10 @@ export const loginUser = createAsyncThunk(
 
 export const updateUser = createAsyncThunk(
   "user/updateUser",
-  async ({ id, name, role,password }: UpdateUserRequest, { rejectWithValue }) => {
+  async (
+    { id, name, role, password }: UpdateUserRequest,
+    { rejectWithValue }
+  ) => {
     try {
       const response: UpdateUserResponse = await updateUserService({
         id,
@@ -55,13 +62,13 @@ export const updateUser = createAsyncThunk(
         role,
         password,
       });
-      return{
+      return {
         name: response.user.name,
         role: response.user.role,
-      }
+      };
     } catch (error: unknown) {
-      const message=getErrorMessage(error);
-      console.log("Error :",message);
+      const message = getErrorMessage(error);
+      console.log("Error :", message);
       return rejectWithValue(message);
     }
   }
@@ -72,11 +79,8 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     logout(state) {
-      state.id=null;
-      state.email = null;
+      state.user = null;
       state.token = null;
-      state.role = null;
-      state.name = null;
       state.isAuthenticated = false;
       localStorage.removeItem("user");
     },
@@ -92,7 +96,7 @@ const authSlice = createSlice({
         (
           state,
           action: PayloadAction<{
-            id:string
+            id: string;
             email: string;
             token: string;
             role: string;
@@ -100,11 +104,13 @@ const authSlice = createSlice({
           }>
         ) => {
           state.loading = false;
-          state.id=action.payload.id
-          state.email = action.payload.email;
+          state.user = {
+            id: action.payload.id,
+            email: action.payload.email,
+            name: action.payload.name,
+            role: action.payload.role,
+          };
           state.token = action.payload.token;
-          state.role = action.payload.role;
-          state.name = action.payload.name;
           state.isAuthenticated = true;
 
           localStorage.setItem("user", JSON.stringify(action.payload));
@@ -120,10 +126,12 @@ const authSlice = createSlice({
       })
       .addCase(
         updateUser.fulfilled,
-        (state, action: PayloadAction<{name:string,role:string}>) => {
+        (state, action: PayloadAction<{ name: string; role: string }>) => {
           state.loading = false;
-          state.name = action.payload.name;
-          state.role = action.payload.role;
+          if (state.user) {
+            state.user.name = action.payload.name;
+            state.user.role = action.payload.role;
+          }
 
           const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
           const updatedUser = {
@@ -134,11 +142,10 @@ const authSlice = createSlice({
           localStorage.setItem("user", JSON.stringify(updatedUser));
         }
       )
-       .addCase(updateUser.rejected, (state, action) => {
+      .addCase(updateUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
-      })
-      
+      });
   },
 });
 

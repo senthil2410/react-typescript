@@ -14,11 +14,10 @@ const Login = () => {
     userName: "",
     password: "",
   });
-  
 
   //const { login, user } = useContext(AuthContext);
   const dispatch = useDispatch<AppDispatch>();
-  const { email } = useSelector((state: RootState) => state.auth);
+  const email = useSelector((state: RootState) => state.auth.user?.email);
 
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
 

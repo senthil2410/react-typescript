@@ -3,6 +3,7 @@ import {
   LoginResponse,
   UpdateUserRequest,
   UpdateUserResponse,
+  User,
 } from "types/AuthState";
 import axiosInstance from "@utils/axiosInstance";
 
@@ -27,4 +28,9 @@ export const updateUserService = async ({
   });
 
   return response.data;
+};
+
+export const fetchAllUsers = async (): Promise<User[]> => {
+  const response = await axiosInstance("/puser/getuserdetails");
+  return response.data.result.users;
 };

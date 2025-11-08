@@ -1,34 +1,43 @@
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export interface AuthUser extends User {
+  token: string;
+}
+export interface LoginResponse {
+  message: string;
+  result: AuthUser;
+}
+
+export interface FetchUsersResponse {
+  users: User[];
+}
+
+export interface UpdateUserResponse {
+  user: Pick<User, "name" | "role">;
+}
+
+export interface UpdateUserRequest {
+  id?: string;
+  name?: string;
+  role?: string;
+  password?: string;
+}
+
 export interface AuthState {
-  email: string | null;
+  user: User | null;
   token: string | null;
-  id: string | null;
-  role: string | null;
-  name: string | null;
   isAuthenticated: boolean;
   loading: boolean;
   error: string | null;
 }
-export interface LoginResponse {
-  message: string;
-  result: {
-    email: string;
-    token: string;
-    role: string;
-    name: string;
-    id: string;
-  };
-}
 
-export interface UpdateUserRequest {
-  id?: string | null;
-  name?: string | null;
-  role?: string | null;
-  password?: string;
-}
-
-export interface UpdateUserResponse {
-  user: {
-    name: string;
-    role: string;
-  };
+export interface UserState {
+  users: User[];
+  loading: boolean;
+  error: string | null;
 }
