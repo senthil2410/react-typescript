@@ -10,6 +10,8 @@ import BankAccounts from "@pages/BankAccount";
 import Profile from "@pages/Profile";
 import AppLayout from "@layouts/AppLayout";
 import OrderList from "@pages/OrderList";
+import PostsList from "@pages/Posts";
+import UserList from "@pages/UserList";
 
 const App = () => {
   return (
@@ -24,6 +26,8 @@ const App = () => {
             <Route path="/bankaccount" element={<BankAccounts />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/order" element={<OrderList />} />
+            <Route path="/users" element={<UserList />} />
+            <Route path="/post" element={<PostsList />} />
           </Route>
         </Routes>
       </Router>

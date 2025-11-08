@@ -13,17 +13,15 @@ const UpdateUserForm = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
 
-  const { id, name, role } = useSelector(
-    (state: RootState) => state.auth || {}
-  );
+  const user = useSelector((state: RootState) => state.auth.user);
 
   const loading = useSelector((state: RootState) => state.auth.loading);
   const error = useSelector((state: RootState) => state.auth.error);
 
   const [formData, setFormData] = useState<UpdateUserRequest>({
-    id: id || "",
-    name: name || "",
-    role: role || "user",
+    id: user?.id,
+    name: user?.name || "",
+    role: user?.role || "user",
     password: "",
   });
 
@@ -44,7 +42,7 @@ const UpdateUserForm = () => {
     if (Object.keys(errors).length === 0) {
       try {
         await dispatch(updateUser(formData)).unwrap();
-        alert(`User data update Sucessfully",${name}`);
+        alert(`User data update Sucessfully",${user?.name}`);
         navigate("/products");
       } catch (err) {
         alert(`Error:${err}`);

@@ -8,9 +8,10 @@ import Button from "./Button";
 const Header = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const { name, isAuthenticated } = useSelector(
-    (state: RootState) => state.auth
-  );
+ const { isAuthenticated } = useSelector(
+  (state: RootState) => state.auth
+);
+  const user = useSelector((state: RootState) => state.auth.user);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -28,7 +29,7 @@ const Header = () => {
       <h3>React</h3>
       {isAuthenticated && (
         <div style={{ display: "flex", justifyContent: "center", gap: "18px" }}>
-          <h3>Hello, {name}</h3>
+          <h3>Hello, {user?.name}</h3>
           <Button onClick={() => handleLogout()} label="Logout" />
         </div>
       )}

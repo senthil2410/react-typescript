@@ -11,10 +11,12 @@ import { logout } from "../slice/authSlice";
 const Profile = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const { id, name, role, email } = useSelector(
-    (state: RootState) => state.auth
-  );
+const user = useSelector((state: RootState) => state.auth.user);
 
+const id = user?.id;
+const name = user?.name;
+const role = user?.role;
+const email = user?.email;
   const [showModal, setShowModal] = useState(false);
 
   const handleLogout = () => {
